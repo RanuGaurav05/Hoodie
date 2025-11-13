@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoodie</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      color: white;
+    }
+
+    /* Remove focus outline/border from search */
+    input[type="search"]:focus {
+      outline: none !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Original main content padding */
+    .original-padding { padding-left: 6.25rem; padding-right: 6.25rem; }
+    @media (max-width: 1024px) {
+      .original-padding { padding-left: 5rem; padding-right: 5rem; }
+    }
+    @media (max-width: 768px) {
+      .original-padding { padding-left: 3rem; padding-right: 3rem; }
+    }
+    @media (max-width: 640px) {
+      .original-padding { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .animate-marquee {
+      display: inline-block;
+      animation: marquee 15s linear infinite;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+      padding: 2rem;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    .mobile-menu a, .mobile-menu button {
+      color: white;
+      font-size: 1.5rem;
+      margin: 1rem 0;
+      font-weight: bold;
+    }
+    .mobile-menu .menu-content {
+      width: 100%;
+      max-width: 20rem;
+      text-align: center;
+    }
+
+    /* Global pointer cursor */
+    button {
+      cursor: pointer !important;
+    }
+    /* NEW PRODUCT DROPDOWN STYLES */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-top: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 50;
+  min-width: 180px;
+  overflow: hidden;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #333;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #f5f5f5;
+}
+
+/* Rotate icon when open */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+    /* Exception: Search button keeps default cursor */
+    #search-btn,
+    button:has(i.ri-search-line) {
+      cursor: default !important;
+    }
+   /* WISHLIST SIDEBAR */
+.wishlist-sidebar {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 320px;
+  height: 100%;
+  background: white;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+  transition: 0.3s ease;
+  padding: 15px;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.wishlist-sidebar.open {
+  right: 0;
+}
+
+.wishlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.wishlist-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.wishlist-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.remove-wish {
+  color: red;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+    /* ==================== LEFT SIDEBAR (1/4 width) ==================== */
+    #sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 25vw;
+      max-width: 20rem;
+      background: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-in-out;
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 2rem 1.5rem;
+    }
+    @media (max-width: 640px) {
+      #sidebar { width: 100%; }
+    }
+    #sidebar.open {
+      transform: translateX(0);
+    }
+    #sidebar-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: #333;
+      cursor: pointer;
+    }
+    #sidebar h2 {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #000;
+      margin-bottom: 1.5rem;
+    }
+    #sidebar nav a {
+      display: block;
+      padding: 0.75rem 0;
+      color: #000;
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+    #sidebar nav a:hover {
+      color: #555;
+    }
+
+    /* Categories dropdown */
+    #categories-dropdown {
+      position: absolute;
+      left: 0;
+      margin-top: 0.5rem;
+      width: 12rem;
+      background: white;
+      border-radius: 0.375rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 50;
+      display: none;
+    }
+    #categories-dropdown.show {
+      display: block;
+    }
+
+    /* Cart sidebar */
+    #cart-sidebar {
+      position: fixed;
+      right: 0;
+      width: 20rem;
+      background: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.15);
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+      z-index: 1000;
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    #cart-sidebar.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <div class="main h-auto w-full pt-18 bg-gray-300 text-black original-padding">
+    <div class="white h-full w-full bg-white">
+
+      <!-- Header -->
+      <div class="head flex justify-between items-center h-15 px-4 md:px-6 lg:px-25">
+        <div class="lhead text-lg">
+          <button id="sidebar-toggle" class="border rounded-full px-3 py-1 text-lg">
+            <i class="ri-menu-line"></i>
+          </button>
+        </div>
+        <div class="chead flex-1 flex justify-center">
+          <h1 class="text-xl font-bold">HOODIE</h1>
+        </div>
+        <div class="rhead text-lg flex gap-2">
+          <button id="wishlist-btn" class="border rounded-full px-1 text-sm md:text-base"><i class="ri-heart-line"></i></button>
+          <button id="cart-btn" class="border rounded-full px-1 text-sm md:text-base"><i class="ri-shopping-basket-2-line"></i></button>
+          <button id="profile-btn" class="border rounded-full px-1 text-sm md:text-base"><i class="ri-user-3-line"></i></button>
+        </div>
+      </div>
+
+      <!-- Navbar -->
+      <div class="navbar hidden md:flex h-15 justify-between items-center px-4 md:px-6 lg:px-25">
+       <div class="lnav flex gap-6 relative">
+
+      <!-- CATEGORIES DROPDOWN -->
+       <!-- CATEGORIES DROPDOWN -->
+    <div class="dropdown">
+      <button id="categories-btn" class="flex gap-2 border border-gray-500 rounded-full px-3 py-1 items-center hover:bg-gray-50 transition">
+        <h1 class="text-sm md:text-base font-bold">CATEGORIES</h1>
+        <i id="categories-icon" class="ri-arrow-down-s-line text-lg transition-transform duration-300"></i>
+      </button>
+
+      <div id="categories-dropdown" class="dropdown-menu">
+        <a href="men.html">Men</a>
+        <a href="women.html">Women</a>
+        <a href="#">Kids</a>
+        <a href="#">Accessories</a>
+      </div>
+    </div>
+
+          <!-- NEW PRODUCT DROPDOWN -->
+          <div class="dropdown">
+            <button id="new-product-btn" class="flex gap-2 border border-gray-500 rounded-full px-3 py-1 items-center hover:bg-gray-50 transition">
+              <h1 class="text-sm md:text-base font-bold">NEW PRODUCT</h1>
+              <i id="new-product-icon" class="ri-arrow-down-s-line text-lg transition-transform duration-300"></i>
+            </button>
+
+  <!-- DROPDOWN MENU -->
+            <div id="new-product-menu" class="dropdown-menu">
+              <a href="hoodie.html">Hoodie</a>
+              <a href="caps-bags.html">Caps & Bags</a>
+              <a href="shoes.html">Shoes</a>
+            </div>
+          </div>
+
+          <button id="search-btn" class="flex border border-gray-500 rounded-full px-3 py-1 h-9 items-center">
+            <input class="font-bold placeholder-black w-35" type="search" placeholder="SEARCH...">
+            <i class="ri-search-line"></i>
+          </button>
+        </div>
+
+        <div class="rnav flex gap-5">
+          <button onclick="location.href='men.html'" class="border border-gray-500 rounded-full px-3 items-center text-black font-semibold py-2 transition duration-300 ease-in-out transform hover:scale-125 shadow-md hover:shadow-2xl">
+            <h1 class="text-medium font-bold">MEN</h1>
+          </button>
+          <button onclick="location.href='women.html'" class="border border-gray-500 rounded-full px-3 items-center text-black font-semibold py-2 transition duration-300 ease-in-out transform hover:scale-125 shadow-md hover:shadow-2xl">
+            <h1 class="text-medium font-bold">WOMEN</h1>
+          </button>
+          <button class="border border-gray-500 rounded-full px-3 items-center text-black font-semibold py-2 transition duration-300 ease-in-out transform hover:scale-125 shadow-md hover:shadow-2xl">
+            <h1 class="text-medium font-bold">CHILDREN</h1>
+          </button>
+          <button class="border border-gray-500 rounded-full px-3 items-center text-black font-semibold py-2 transition duration-300 ease-in-out transform hover:scale-125 shadow-md hover:shadow-2xl">
+            <h1 class="text-medium font-bold">POPULAR</h1>
+          </button>
+        </div>
+      </div>
+
+      <!-- LEFT SIDEBAR -->
+      <div id="sidebar">
+        <button id="sidebar-close">X</button>
+        <h2>Menu</h2>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="#">Shop All</a>
+          <a href="#">New Arrivals</a>
+          <a href="men.html">Men</a>
+          <a href="women.html">Women</a>
+          <a href="#">Kids</a>
+          <a href="#">Accessories</a>
+          <a href="#">Sale</a>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+        </nav>
+      </div>
+
+      <!-- Cart Sidebar -->
+      <div id="cart-sidebar">
+        <button id="cart-close" class="absolute top-4 right-4 text-2xl text-gray-700">X</button>
+        <h2 class="text-2xl font-bold mb-4 text-black">Your Cart</h2>
+        <div id="cart-items" class="space-y-4"></div>
+        <p class="mt-6 text-sm text-gray-500">Cart is empty</p>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu">
+        <button id="close-menu" class="absolute top-6 right-6 text-white text-2xl">
+          <i class="ri-close-line"></i>
+        </button>
+        <div class="menu-content">
+          <button class="flex gap-4 items-center justify-center w-full">
+            <h1 class="text-lg font-bold">CATEGORIES</h1>
+            <i class="ri-arrow-down-s-line"></i>
+          </button>
+          <button class="flex gap-4 items-center justify-center w-full">
+            <h1 class="text-lg font-bold">NEW PRODUCT</h1>
+            <i class="ri-arrow-down-s-line"></i>
+          </button>
+          <div class="flex border border-gray-500 rounded-full px-3 items-center my-4 w-full">
+            <input class="font-bold placeholder-white text-white bg-transparent w-full outline-none" type="search" placeholder="SEARCH...">
+            <i class="ri-search-line"></i>
+          </div>
+          <button onclick="location.href='men.html'" class="text-lg font-bold py-2 w-full">MEN</button>
+          <button onclick="location.href='women.html'" class="text-lg font-bold py-2 w-full">WOMEN</button>
+          <button class="text-lg font-bold py-2 w-full">CHILDREN</button>
+          <button class="text-lg font-bold py-2 w-full">POPULAR</button>
+        </div>
+      </div>
+
+      <div class="mt-5"><hr class="text-gray-400"></div>
+
+      <!-- REST OF YOUR ORIGINAL PAGE (UNCHANGED) -->
+      <div class="flex items-end h-[40px] pr-10 md:pr-40 font-bold text-lg pt-0 pb-0 mb-0">
+        <p class="ml-auto leading-none m-0">THE BEST HOODIES ARE ONLY HERE</p>
+      </div>
+
+      <div class="hoodie flex justify-center font-bold pt-0 mt-0 relative z-0 overflow-hidden">
+        <h1 class="leading-none text-[120px] md:text-[180px] lg:text-[280px] z-0 text-black font-bold">HOODIE</h1>
+      </div>
+
+      <div class="bground image relative w-full max-w-6xl h-[415px] bg-stone-400 mx-auto z-10">
+        <img src="hoodie-removebg-preview.png" class="absolute left-1/2 transform -translate-x-1/2 w-[300px] md:w-[400px] lg:w-[500px] object-contain -top-32 md:-top-48 lg:-top-60" alt="hoodie" />
+      </div>
+
+      <div class="socialmedia font-bold text-lg flex flex-wrap justify-center gap-4 md:gap-25 mt-8 items-center">
+        <a id="instagram-link" href="https://www.instagram.com/ranu.gaurav05?igsh=bXhjcWZ6dHJ4ODBr" target="_blank" class="hover:underline transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-2xl text-sm md:text-base">INSTAGRAM</a>
+        <a href="#" class="hover:underline transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-2xl text-sm md:text-base">TELEGRAM</a>
+        <a href="#" class="hover:underline transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-2xl text-sm md:text-base">FACEBOOK</a>
+        <a href="#" class="hover:underline transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-2xl text-sm md:text-base">TWITTER</a>
+      </div>
+
+      <div class="strip w-full h-10 mt-8 flex items-center border border-gray-400 px-3 overflow-hidden">
+        <p class="text-xs md:text-base whitespace-nowrap animate-marquee">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Rerum laudantium harum atque accusantium delectus explicabo quis ut eveniet quae nam Lorem ipsum dolor sit amet, consectetur msk</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 justify-center gap-6 md:gap-10 mt-8">
+        <div class="relative h-80 md:h-120 w-full md:w-90 bg-gradient-to-b from-stone-200 to-stone-600 mx-auto max-w-sm">
+          <img src="guy-removebg-preview.png" class="w-full h-full object-contain" alt="">
+          <p class="absolute bottom-16 md:bottom-22 left-1/2 transform -translate-x-1/2 text-white uppercase text-center text-xs md:text-base px-2">Men's black numb the pain graphic printed oversized hoodies?</p>
+          <button class="absolute bottom-4 left-1/2 transform -translate-x-1/2 border border-gray-400 text-white px-3 md:px-4 py-1 rounded-full hover:bg-gray-600 font-semibold transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-xl text-xs md:text-base">EXPLORE</button>
+        </div>
+        <div class="relative h-80 md:h-120 w-full md:w-90 bg-gradient-to-b from-stone-200 to-stone-600 mx-auto max-w-sm">
+          <img src="CAP-removebg-preview.png" class="w-full h-full object-contain" alt="">
+          <button class="absolute bottom-4 left-1/2 transform -translate-x-1/2 border border-gray-400 text-white px-3 md:px-4 py-1 rounded-full hover:bg-gray-600 font-semibold transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-xl text-xs md:text-base">EXPLORE</button>
+        </div>
+        <div class="relative h-80 md:h-120 w-full md:w-90 bg-gradient-to-b from-stone-200 to-stone-600 mx-auto max-w-sm">
+          <img src="bag-removebg-preview.png" class="w-full h-full object-contain" alt="">
+          <button class="absolute bottom-4 left-1/2 transform -translate-x-1/2 border border-gray-400 text-white px-3 md:px-4 py-1 rounded-full hover:bg-gray-600 font-semibold transition duration-300 ease-in-out transform hover:scale-135 shadow-md hover:shadow-xl text-xs md:text-base">EXPLORE</button>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-10 items-center">
+        <h1 class="font-bold text-6xl md:text-8xl lg:text-[130px]">OUR COLLECTION</h1>
+      </div>
+
+      <div class="max-w-xl mx-auto text-gray-600 uppercase font-medium text-center mt-3 text-xs md:text-base">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam </p>
+      </div>
+      <div class="max-w-2xl mx-auto text-gray-600 uppercase font-medium text-center mt-1 text-xs md:text-base">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Autem nobis cum ab </p>
+      </div>
+      <div class="max-w-xl mx-auto text-gray-600 uppercase font-medium text-center mt-1 text-xs md:text-base">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+      </div>
+
+      <div class="products flex flex-wrap justify-center gap-2 md:gap-4 mt-6">
+          <button onclick="location.href='hoodie.html'" class="border border-gray-600 rounded-full text-black font-bold py-2 transition duration-300 ease-in-out transform hover:scale-115 shadow-md hover:shadow-xl text-lg md:text-xl px-3 md:px-4">HOODIE</button>
+          <button onclick="location.href='caps-bags.html'" class="border border-gray-600 rounded-full text-black font-bold py-2 transition duration-300 ease-in-out transform hover:scale-115 shadow-md hover:shadow-xl text-lg md:text-xl px-3 md:px-4">CAPS & BAGS</button>
+          <button class="border border-gray-600 rounded-full text-black font-bold py-2 transition duration-300 ease-in-out transform hover:scale-115 shadow-md hover:shadow-xl text-lg md:text-xl px-3 md:px-4">OUTWEARS</button>
+          <button class="border border-gray-600 rounded-full text-black font-bold py-2 transition duration-300 ease-in-out transform hover:scale-115 shadow-md hover:shadow-xl text-lg md:text-xl px-3 md:px-4">SHOES</button>
+          <button class="border border-gray-600 rounded-full text-black font-bold py-2 transition duration-300 ease-in-out transform hover:scale-115 shadow-md hover:shadow-xl text-lg md:text-xl px-3 md:px-4">POPULAR</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 justify-center gap-6 md:gap-10 mt-8 px-4 md:px-0">
+  <!-- PIC1 -->
+  <div class="relative h-80 w-full md:w-70 bg-stone-400 mx-auto max-w-xs">
+    <img src="pic1.png" class="w-full h-full object-cover block" alt="">
+    <button class="absolute top-5 left-4 border border-gray-600 rounded-full px-3 font-bold text-sm md:text-base">$14.99</button>
+    <button class="arrow-btn" data-id="product-1">
+      <i class="absolute top-5 right-4 border px-3 py-2 border-gray-600 rounded-full ri-arrow-right-up-line hover:bg-gray-300"></i>
+    </button>
+  </div>
+
+  <!-- PIC2 -->
+  <div class="relative h-80 w-full md:w-70 bg-stone-400 mx-auto max-w-xs">
+    <img src="pic2.png" class="w-full h-full object-cover" alt="">
+    <button class="absolute top-5 left-4 border border-gray-600 rounded-full px-3 font-bold text-sm md:text-base">$18.99</button>
+    <button class="arrow-btn" data-id="product-2">
+      <i class="absolute top-5 right-4 border px-3 py-2 border-gray-600 rounded-full ri-arrow-right-up-line hover:bg-gray-300"></i>
+    </button>
+  </div>
+
+  <!-- PIC3 -->
+  <div class="relative h-80 w-full md:w-70 bg-stone-400 mx-auto max-w-xs">
+    <img src="pic3.png" class="w-full h-full object-cover block" alt="">
+    <button class="absolute top-5 left-4"> $20.99</button>
+    <button class="arrow-btn" data-id="product-3">
+      <i class="absolute top-5 right-4 border px-3 py-2 border-gray-600 rounded-full ri-arrow-right-up-line hover:bg-gray-300"></i>
+    </button>
+  </div>
+
+  <!-- PIC4 -->
+  <div class="relative h-80 w-full md:w-70 bg-stone-400 mx-auto max-w-xs">
+    <img src="pic4.png" class="w-full h-full object-cover block" alt="">
+    <button class="absolute top-5 left-4 border border-gray-600 rounded-full px-3 font-bold text-sm md:text-base">$25.99</button>
+    <button class="arrow-btn" data-id="product-4">
+      <i class="absolute top-5 right-4 border px-3 py-2 border-gray-600 rounded-full ri-arrow-right-up-line hover:bg-gray-300"></i>
+    </button>
+  </div>
+</div>
+    </div>
+  </div>
+  <!-- FILE: index.html -->
+<!-- LOCATION: Paste RIGHT AFTER the closing </div> of the grid -->
+
+<!-- PRODUCT DETAIL CONTAINER -->
+<div id="product-details" class="container mx-auto px-4 py-8 hidden">
+  <button id="back-to-home" class="back-btn mb-6 inline-block px-6 py-3 bg-black text-white rounded-full font-bold text-sm hover:bg-gray-800 transition">
+    Back to Home
+  </button>
+
+  <!-- PRODUCT 1 (women.html style) -->
+  <div id="product-1" class="product-detail hidden max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <img src="pic1.png" class="w-full h-96 object-cover rounded-xl shadow-lg" alt="Women's Premium Hoodie">
+      <div class="space-y-4">
+        <h2 class="text-3xl font-bold">Women's Premium Hoodie</h2>
+        <p class="text-gray-600">Soft cotton blend, perfect for all seasons. Relaxed fit with ribbed cuffs.</p>
+        <div class="text-3xl font-bold text-black">$14.99</div>
+        <div class="flex items-center gap-2 text-yellow-500">
+          <span>4.7</span>
+          <span class="text-gray-500 text-sm">(892 reviews)</span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-semibold">Select Size:</p>
+          <div class="flex gap-2 flex-wrap">
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">S</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">M</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">L</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">XL</button>
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+          <button class="wishlist-btn flex-1 border border-gray-400 px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-50 transition">
+            <i class="ri-heart-line"></i> WISHLIST
+          </button>
+          <button class="add-to-cart-btn flex-1 bg-black text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-800 transition">
+            <i class="ri-shopping-cart-line"></i> ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 2 (women.html style) -->
+  <div id="product-2" class="product-detail hidden max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <img src="pic2.png" class="w-full h-96 object-cover rounded-xl shadow-lg" alt="Women's Oversized Hoodie">
+      <div class="space-y-4">
+        <h2 class="text-3xl font-bold">Women's Oversized Hoodie</h2>
+        <p class="text-gray-600">Streetwear inspired, ultra-comfortable, drop-shoulder design.</p>
+        <div class="text-3xl font-bold text-black">$18.99</div>
+        <div class="flex items-center gap-2 text-yellow-500">
+          <span>4.8</span>
+          <span class="text-gray-500 text-sm">(1.2k reviews)</span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="font-semibold">Select Size:</p>
+          <div class="flex gap-2 flex-wrap">
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">S</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">M</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">L</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">XL</button>
+            <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">XXL</button>
+          </div>
+        </div>
+
+        <div class="flex gap-3 mt-6">
+          <button class="wishlist-btn flex-1 border border-gray-400 px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-50 transition">
+            <i class="ri-heart-line"></i> WISHLIST
+          </button>
+          <button class="add-to-cart-btn flex-1 bg-black text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-800 transition">
+            <i class="ri-shopping-cart-line"></i> ADD TO CART
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT 3 (hoodie.html style - centered) -->
+  <div id="product-3" class="product-detail hidden max-w-4xl mx-auto text-center">
+    <img src="pic3.png" class="w-full h-96 object-cover rounded-xl shadow-lg mb-6" alt="Men's Graphic Hoodie">
+    <h2 class="text-3xl font-bold mb-3">Men's Graphic Hoodie</h2>
+    <p class="text-gray-600 mb-4 max-w-2xl mx-auto">Bold print, premium cotton. Perfect for casual wear.</p>
+    <div class="text-3xl font-bold text-black mb-3">$20.99</div>
+    <div class="flex items-center justify-center gap-2 text-yellow-500 mb-6">
+      <span>4.6</span>
+      <span class="text-gray-500 text-sm">(567 reviews)</span>
+    </div>
+
+    <div class="space-y-2 mb-6">
+      <p class="font-semibold">Select Size:</p>
+      <div class="flex justify-center gap-2 flex-wrap">
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">S</button>
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">M</button>
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">L</button>
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">XL</button>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-3">
+      <button class="wishlist-btn w-48 border border-gray-400 px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-50 transition">
+        <i class="ri-heart-line"></i> WISHLIST
+      </button>
+      <button class="add-to-cart-btn w-48 bg-black text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-800 transition">
+        <i class="ri-shopping-cart-line"></i> ADD TO CART
+      </button>
+    </div>
+  </div>
+
+  <!-- PRODUCT 4 (hoodie.html style - centered) -->
+  <div id="product-4" class="product-detail hidden max-w-4xl mx-auto text-center">
+    <img src="pic4.png" class="w-full h-96 object-cover rounded-xl shadow-lg mb-6" alt="Men's Zip-Up Hoodie">
+    <h2 class="text-3xl font-bold mb-3">Men's Zip-Up Hoodie</h2>
+    <p class="text-gray-600 mb-4 max-w-2xl mx-auto">Fleece-lined, full zip, adjustable hood.</p>
+    <div class="text-3xl font-bold text-black mb-3">$25.99</div>
+    <div class="flex items-center justify-center gap-2 text-yellow-500 mb-6">
+      <span>4.9</span>
+      <span class="text-gray-500 text-sm">(1.1k reviews)</span>
+    </div>
+
+    <div class="space-y-2 mb-6">
+      <p class="font-semibold">Select Size:</p>
+      <div class="flex justify-center gap-2 flex-wrap">
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">M</button>
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">L</button>
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">XL</button>
+        <button class="size-btn border px-5 py-2 rounded-full text-sm font-medium hover:border-black transition">XXL</button>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-3">
+      <button class="wishlist-btn w-48 border border-gray-400 px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-50 transition">
+        <i class="ri-heart-line"></i> WISHLIST
+      </button>
+      <button class="add-to-cart-btn w-48 bg-black text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-800 transition">
+        <i class="ri-shopping-cart-line"></i> ADD TO CART
+      </button>
+    </div>
+  </div>
+</div>
+  <script src="app.js" defer></script>
+  <!-- Wishlist Header Button (you already have this) -->
+<button id="wishlist-btn" class="border rounded-full px-1 text-sm md:text-base"><i class="ri-heart-line"></i></button>
+<!-- WISHLIST SIDEBAR -->
+<div id="wishlist-sidebar" class="wishlist-sidebar">
+  <div class="wishlist-header">
+    <h2>Wishlist</h2>
+    <button id="wishlist-close" class="close-btn">✕</button>
+  </div>
+
+  <div id="wishlist-items" class="wishlist-items">
+    <!-- Wishlist items will be rendered here -->
+  </div>
+
+</div>
+
+
+</body>
+</html>
+
+
+
+

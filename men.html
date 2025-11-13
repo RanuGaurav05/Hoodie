@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men | HOODIE</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: sans-serif; background: #dfdcdc; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1rem; }
+    .back-btn { 
+      display: inline-block; margin: 1rem 0; padding: 0.75rem 1.5rem; 
+      background: #000; color: #fff; border-radius: 50px; text-decoration: none; 
+      font-weight: bold; font-size: 0.9rem;
+    }
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+      gap: 2rem; 
+      margin-top: 2rem;
+    }
+
+    /* CARD STYLE - EXACTLY LIKE SCREENSHOT */
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      background: #f0f0f0;
+    }
+
+    .card-body {
+      padding: 1rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .current-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #000;
+    }
+    .original-price {
+      font-size: 0.9rem;
+      color: #999;
+      text-decoration: line-through;
+    }
+    .discount {
+      font-size: 0.8rem;
+      color: #e91e63;
+      font-weight: 600;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .stars {
+      color: #ffc107;
+    }
+    .rating-count {
+      color: #666;
+      font-size: 0.8rem;
+    }
+
+    .sizes {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 0.75rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .wishlist-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      background: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .wishlist-btn:hover {
+      background: #f8f8f8;
+      border-color: #999;
+    }
+    .wishlist-btn i {
+      font-size: 1.1rem;
+    }
+
+    .explore-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .explore-btn:hover {
+      background: #000;
+      color: white;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">Back to Home</a>
+    <h1 style="font-size:2.5rem; font-weight:bold; text-align:center; margin:1.5rem 0;">MEN'S COLLECTION</h1>
+
+    <div class="grid">
+      <!-- CARD 1 -->
+      <div class="product-card">
+        <div class="explore-btn"><i class="ri-arrow-right-up-line"></i></div>
+        <img src="guy-removebg-preview.png" class="product-img" alt="Men's Hoodie">
+        <div class="card-body">
+          <div class="brand">HOODIE</div>
+          <div class="title">Men's Black Numb The Pain Graphic Printed Oversized Hoodie</div>
+          
+          <div class="price-row">
+            <div class="current-price">Rs. 1,399</div>
+            <div class="original-price">Rs. 2,799</div>
+            <div class="discount">(50% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.8 ★</span>
+            <span class="rating-count">1.2k</span>
+          </div>
+
+          <div class="sizes">Sizes: S, M, L, XL, XXL</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="men-1">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="men-1">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="product-card">
+        <div class="explore-btn"><i class="ri-arrow-right-up-line"></i></div>
+        <img src="guy-removebg-preview.png" class="product-img" alt="Men's Hoodie">
+        <div class="card-body">
+          <div class="brand">HOODIE</div>
+          <div class="title">Men's Grey Urban Streetwear Oversized Hoodie</div>
+          
+          <div class="price-row">
+            <div class="current-price">Rs. 1,299</div>
+            <div class="original-price">Rs. 2,599</div>
+            <div class="discount">(50% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.7 ★</span>
+            <span class="rating-count">987</span>
+          </div>
+
+          <div class="sizes">Sizes: M, L, XL, XXL</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="men-2">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="men-2">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="product-card">
+        <div class="explore-btn"><i class="ri-arrow-right-up-line"></i></div>
+        <img src="guy-removebg-preview.png" class="product-img" alt="Men's Hoodie">
+        <div class="card-body">
+          <div class="brand">HOODIE</div>
+          <div class="title">Men's Navy Blue Minimalist Oversized Hoodie</div>
+          
+          <div class="price-row">
+            <div class="current-price">Rs. 1,499</div>
+            <div class="original-price">Rs. 2,999</div>
+            <div class="discount">(50% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.9 ★</span>
+            <span class="rating-count">1.5k</span>
+          </div>
+
+          <div class="sizes">Sizes: S, M, L, XL</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="men-3">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="men-3">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="product-card">
+        <div class="explore-btn"><i class="ri-arrow-right-up-line"></i></div>
+        <img src="guy-removebg-preview.png" class="product-img" alt="Men's Hoodie">
+        <div class="card-body">
+          <div class="brand">HOODIE</div>
+          <div class="title">Men's White Premium Cotton Oversized Hoodie</div>
+          
+          <div class="price-row">
+            <div class="current-price">Rs. 1,599</div>
+            <div class="original-price">Rs. 3,199</div>
+            <div class="discount">(50% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.6 ★</span>
+            <span class="rating-count">892</span>
+          </div>
+
+          <div class="sizes">Sizes: L, XL, XXL</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="men-4">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="men-4">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

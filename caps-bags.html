@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caps & Bags | HOODIE</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body { font-family: sans-serif; background: #f9f9f9; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 2rem 1rem; }
+    .back-btn { 
+      display: inline-block; margin: 1rem 0; padding: 0.75rem 1.5rem; 
+      background: #000; color: #fff; border-radius: 50px; text-decoration: none; 
+      font-weight: bold; font-size: 0.9rem;
+    }
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+      gap: 2rem; 
+      margin-top: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .product-img-wrapper {
+      position: relative;
+      height: 360px;
+      background: linear-gradient(to bottom, #e5e7eb, #9ca3af);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .explore-btn {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      color: #000;
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .explore-btn:hover {
+      background: #000;
+      color: white;
+      transform: translateX(-50%) scale(1.1);
+    }
+
+    .card-body {
+      padding: 1rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand { font-size: 0.8rem; color: #666; margin-bottom: 0.25rem; font-weight: 500; }
+    .title { font-size: 1rem; font-weight: 600; color: #222; margin-bottom: 0.5rem; line-height: 1.3; display: -webkit-box;  -webkit-box-orient: vertical; overflow: hidden; }
+    .price-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .current-price { font-size: 1.1rem; font-weight: bold; color: #000; }
+    .original-price { font-size: 0.9rem; color: #999; text-decoration: line-through; }
+    .discount { font-size: 0.8rem; color: #e91e63; font-weight: 600; }
+    .rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.9rem; }
+    .stars { color: #ffc107; }
+    .rating-count { color: #666; font-size: 0.8rem; }
+    .sizes { font-size: 0.8rem; color: #555; margin-bottom: 0.75rem; }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .wishlist-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      background: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .wishlist-btn:hover {
+      background: #f8f8f8;
+      border-color: #999;
+    }
+    .wishlist-btn i { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">Back to Home</a>
+    <h1 style="font-size:2.5rem; font-weight:bold; text-align:center; margin:1.5rem 0;">CAPS & BAGS</h1>
+
+    <div class="grid">
+      <!-- CAP 1 -->
+      <div class="product-card">
+        <div class="product-img-wrapper">
+          <img src="CAP-removebg-preview.png" class="product-img" alt="Cap">
+          
+        </div>
+        <div class="card-body">
+          <div class="brand">CAPS</div>
+          <div class="title">Embroidered Baseball Cap</div>
+          
+          <div class="price-row">
+            <div class="current-price">$12.99</div>
+            <div class="original-price">$24.99</div>
+            <div class="discount">(48% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.7</span>
+            <span class="rating-count">567</span>
+          </div>
+
+          <div class="sizes">Sizes: Adjustable</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="cap-1">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="cap-1">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAG 1 -->
+      <div class="product-card">
+        <div class="product-img-wrapper">
+          <img src="bag-removebg-preview.png" class="product-img" alt="Bag">
+          
+        </div>
+        <div class="card-body">
+          <div class="brand">BAGS</div>
+          <div class="title">Canvas Tote Bag</div>
+          
+          <div class="price-row">
+            <div class="current-price">$18.99</div>
+            <div class="original-price">$34.99</div>
+            <div class="discount">(46% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.9</span>
+            <span class="rating-count">892</span>
+          </div>
+
+          <div class="sizes">One Size</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="bag-1">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="bag-1">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAP 2 -->
+      <div class="product-card">
+        <div class="product-img-wrapper">
+          <img src="CAP-removebg-preview.png" class="product-img" alt="Cap">
+          
+        </div>
+        <div class="card-body">
+          <div class="brand">CAPS</div>
+          <div class="title">Classic Snapback Cap</div>
+          
+          <div class="price-row">
+            <div class="current-price">$14.99</div>
+            <div class="original-price">$29.99</div>
+            <div class="discount">(50% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.5</span>
+            <span class="rating-count">1.1k</span>
+          </div>
+
+          <div class="sizes">Sizes: Adjustable</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="cap-2">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="cap-2">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAG 2 -->
+      <div class="product-card">
+        <div class="product-img-wrapper">
+          <img src="bag-removebg-preview.png" class="product-img" alt="Bag">
+          
+        </div>
+        <div class="card-body">
+          <div class="brand">BAGS</div>
+          <div class="title">Leather Crossbody Bag</div>
+          
+          <div class="price-row">
+            <div class="current-price">$32.99</div>
+            <div class="original-price">$59.99</div>
+            <div class="discount">(45% OFF)</div>
+          </div>
+
+          <div class="rating">
+            <span class="stars">4.8</span>
+            <span class="rating-count">743</span>
+          </div>
+
+          <div class="sizes">One Size</div>
+
+          <div class="actions">
+            <button class="wishlist-btn" data-id="bag-2">
+              <i class="ri-heart-line"></i> WISHLIST
+            </button>
+            <button class="wishlist-btn" data-id="bag-2">
+              <i class="ri-shopping-cart-line"></i> ADD TO CART
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
